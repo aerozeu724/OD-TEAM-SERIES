@@ -1,0 +1,16 @@
+{
+  "name": "od-team-series",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OD Team Series — Orion Drift team tournament platform",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "DEV_LOGIN=true node --watch --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "seed:demo": "node --disable-warning=ExperimentalWarning scripts/seed-demo.js",
+    "make-owner": "node --disable-warning=ExperimentalWarning scripts/make-owner.js"
+  },
+  "dependencies": {}
+}
