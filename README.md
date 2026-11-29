@@ -66,7 +66,11 @@ Any host with **Node 22.13+, HTTPS and a persistent disk**:
 
 - **VPS (recommended):** `git clone`, add `.env`, then run `npm start` under systemd or pm2, with Caddy or nginx in front for HTTPS. Back up the `data/` folder.
 - **Docker:** `docker build -t odts . && docker run -d -p 3000:3000 -v odts-data:/data --env-file .env odts`
-- **Railway / Render / Fly.io:** deploy the repo, attach a volume mounted at `/data`, and set `DATABASE_PATH=/data/odts.sqlite` plus the env vars.
+- **Render:** the repo includes `render.yaml`. In Render choose **New → Blueprint**, pick the repo, and fill in the Meta values. It pins Node 22, sets the start command, and attaches a 1 GB disk at `/var/data` for the database. Render fills in `BASE_URL` automatically from your `.onrender.com` address. ⚠ Render's **free** plan has no persistent disk, so the database would be wiped on every restart or redeploy. The disk needs the paid Starter plan.
+- **Railway / Fly.io:** deploy the repo, attach a volume mounted at `/data`, and set `DATABASE_PATH=/data/odts.sqlite` plus the env vars.
+
+### Uploading to GitHub
+Unzip the project and upload **everything inside it, folders included**: `src/`, `public/`, `scripts/`, `test/`, plus `server.js`, `package.json`, `render.yaml`, `.node-version` and the other files. On GitHub's website use **Add file → Upload files** and drag the folders in, not just the files. Your repository's top level should show `server.js` and `package.json` side by side with `src/` and `public/`. If anything is missing, the server stops at startup and lists the missing files in the deploy log.
 
 Set `NODE_ENV=production` and an `https://` `BASE_URL`, which makes cookies Secure. Behind a proxy, the site reads the client IP from `X-Forwarded-For`, which it uses for rate limiting.
 

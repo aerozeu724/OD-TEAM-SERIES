@@ -1,4 +1,28 @@
 'use strict';
+// ---- Startup self-check: fail with a clear list if files are missing from the deploy (e.g. folders not uploaded to GitHub).
+{
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const required = [
+    'src/config.js', 'src/db.js', 'src/http.js', 'src/auth.js', 'src/util.js',
+    'src/services/bracket.js', 'src/services/teams.js', 'src/services/tournaments.js',
+    'src/routes/auth.js', 'src/routes/public.js', 'src/routes/teams.js', 'src/routes/matches.js', 'src/routes/admin.js',
+    'src/views/layout.js', 'src/views/ui.js',
+    'public/css/app.css', 'public/js/app.js', 'public/img/robot.png', 'public/img/iaa-shield.png', 'public/img/favicon.png', 'public/img/logo-512.png',
+  ];
+  const missing = required.filter((f) => !fs.existsSync(path.join(__dirname, f)));
+  if (missing.length) {
+    console.error(`\n✖ OD Team Series cannot start: ${missing.length} required file(s) are missing next to server.js (${__dirname}):`);
+    for (const f of missing) console.error('   - ' + f);
+    console.error('\nUpload the complete project to GitHub, including the src/ and public/ folders, then redeploy.\n');
+    process.exit(1);
+  }
+  const [major, minor] = process.versions.node.split('.').map(Number);
+  if (major < 22 || (major === 22 && minor < 13)) {
+    console.error(`\n✖ Node.js ${process.versions.node} is too old. OD Team Series needs Node 22.13 or newer (set NODE_VERSION=22 on Render).\n`);
+    process.exit(1);
+  }
+}
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
